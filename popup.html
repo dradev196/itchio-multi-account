@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Itch.io Multi-Account</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="header-brand">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="rgba(255,255,255,0.12)"/>
+          <circle cx="16" cy="11" r="2.5" fill="white"/>
+          <rect x="13.5" y="15" width="5" height="10" rx="2.5" fill="white"/>
+          <!-- multi-account indicator dots -->
+          <circle cx="24" cy="8" r="3" fill="#ffd700"/>
+          <circle cx="24" cy="8" r="1.5" fill="#12121a"/>
+        </svg>
+        <div>
+          <div class="brand-name">Multi-Account</div>
+          <div class="brand-sub">itch.io switcher</div>
+        </div>
+      </div>
+      <div class="session-pill" id="sessionPill">
+        <span class="session-dot" id="sessionDot"></span>
+        <span class="session-label" id="sessionLabel">Loading…</span>
+      </div>
+    </header>
+
+    <!-- ── Accounts List ── -->
+    <section class="accounts-section">
+      <div class="section-bar">
+        <span class="section-label">SAVE SLOTS</span>
+        <span class="badge" id="accountCount">0</span>
+      </div>
+
+      <div class="accounts-list" id="accountsList">
+        <!-- Empty state (shown by default, replaced by JS) -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="18" r="8" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+              <path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+              <circle cx="36" cy="12" r="6" fill="#e94560" opacity="0.8"/>
+              <path d="M36 9v3M36 15v1" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="empty-title">No save slots yet</p>
+          <p class="empty-hint">Log in to itch.io, then click<br><strong>Save Current Account</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Action Buttons ── -->
+    <footer class="footer">
+      <button class="btn btn-primary" id="saveBtn">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Save Current Account
+      </button>
+      <button class="btn btn-ghost" id="logoutBtn">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M7 17H4a1 1 0 01-1-1V4a1 1 0 011-1h3M13 14l4-4-4-4M17 10H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Log Out
+      </button>
+    </footer>
+
+  </div><!-- /.app -->
+
+  <!-- ── Name Modal ── -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalHeading">Name this Save Slot</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="accountNameInput">Account label</label>
+        <input
+          type="text"
+          class="field-input"
+          id="accountNameInput"
+          placeholder="e.g. MyUsername or Work Account"
+          maxlength="40"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <span class="field-hint">Just a local label — itch.io never sees this</span>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost modal-btn" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary modal-btn" id="modalConfirm">Save Slot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

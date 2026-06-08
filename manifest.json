@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Itch.io Multi-Account",
+  "version": "1.0.0",
+  "description": "Save and switch between multiple Itch.io accounts instantly",
+  "permissions": [
+    "cookies",
+    "storage",
+    "tabs",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://itch.io/*",
+    "https://*.itch.io/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Itch.io Multi-Account",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
